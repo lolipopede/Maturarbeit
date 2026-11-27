@@ -1,7 +1,5 @@
 # compiler.py
 
-variables = {}
-
 # Token 
 class Token:
     def __init__(self, type_, value):
@@ -10,6 +8,42 @@ class Token:
 
     def __repr__(self):
         return f"Token({self.type}, {repr(self.value)})"
+
+
+class NumberNode:
+    def __init__(self, value):
+        self.value = value
+
+    def __repr__(self):
+        return f"Number({self.value})"
+
+
+class VariableNode:
+    def __init__(self, name):
+        self.name = name
+
+    def __repr__(self):
+        return f"Variable({self.name!r})"
+
+
+class BinaryOpNode:
+    def __init__(self, operator, left, right):
+        self.operator = operator
+        self.left = left
+        self.right = right
+
+    def __repr__(self):
+        return f"BinaryOp({self.left}, {self.operator!r}, {self.right})"
+
+
+class AssignmentNode:
+    def __init__(self, name, value):
+        self.name = name
+        self.value = value
+
+    def __repr__(self):
+        return f"Assignment({self.name!r}, {self.value})"
+
 
 # lexer
 def lexer(code):
@@ -51,15 +85,11 @@ class Parser:
         token = self.current_token()
         if token and token.type == "NUMBER":
             self.pos += 1
-            return token.value
+            return NumberNode(token.value)
 
         elif token and token.type == "IDENTIFIER":
-            var_name = token.value
             self.pos += 1
-            if var_name in variables:
-                return variables[var_name]
-            else:
-                raise ValueError(f"Variable '{var_name}' wurde noch nicht definiert.")
+            return VariableNode(token.value)
 
         raise ValueError(f"Erwartet eine Zahl oder einen Bezeichner, gefunden: {token}")
 
@@ -76,23 +106,17 @@ class Parser:
         while self.current_token() and self.current_token().value in ("+", "-"):
             op = self.eat(self.current_token().value)
             right = self.parse_factor()
-            if op.value == "+":
-                result += right
-            elif op.value == "-":
-                result -= right
+            result = BinaryOpNode(op.value, result, right)
         return result
 
     def parse_statement(self):
-
         if (self.current_token() and self.current_token().type == "IDENTIFIER" 
             and self.pos + 1 < len(self.tokens) 
             and self.tokens[self.pos + 1].value == "="):
 
-            var_name = self.tokens[self.pos].value
-            self.pos += 1
+            var_name = self.parse_identifier()
             self.eat("=")
-            value = self.parse_expression() 
-            variables[var_name] = value
+            value = self.parse_expression()
+            return AssignmentNode(var_name, value)
 
-        else: 
-            return self.parse_expression()
+        return self.parse_expression()
