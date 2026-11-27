@@ -105,3 +105,8 @@ Ich habe mich weiterhin über compiler informiert und habe eine grobe vorstellun
 
 ### 9:50-11:00
 Ich habe angefangen mit dem compiler und habe einen lexer fertig gestellt. Jedoch beim programmieren vom parser ist mir aufgefallen das der lexer garnicht mit meinem parser funktionieren würde daher muss ich den lexer noch um einiges verbessern und überarbeiten von seinem cor auf.
+
+## 20.11.2026
+
+### 12:30-13:30
+Ich habe mich an das überarbeiten des Lexers und der fertigstellung des Parsers begeben und habe es soweit ich weis fertiggestellt. Ich habe nun anhand von gemini meinen bisherigen code prüfen lassen und er sollte funktionieren. musste den Lexer btw nicht überarbeiten ist mir dann doch noch aufgefallen. der Parser jedoch hat ein bischen trubleshooting gebraucht vorallem beim überarbeiten für die erkennung eines assignments. eine algebraische Gleichung an sich werde ich glaub nicht machen da ich dann seeeeehhhhhr lange daran sitzen würde und das vieleicht sogar bis nächstes jahr. Zugleich habe ich Realisiert das ich für eine simple ausgabe einfach nur die zahl selbst schreiben müsste also wenn ich eine rechnung habe macht er sie automatisch als eine ich müsste sie nicht mit irgendetwas gleichsetzen und das dann ausgeben lassen.
