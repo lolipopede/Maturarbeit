@@ -115,3 +115,8 @@ Ich habe mich an das überarbeiten des Lexers und der fertigstellung des Parsers
 
 ### 13:30 - 17:00
 Ich habe den Parser angepasst aus dem grund das er nicht ein wirklicher parser war da er schon direkt ausgerechnet hat also ein taschenrechner war. jedoch sollte er nur ausdrücken wie eine Rechnung aussieht damit es nachher noch in Assambly programmiert werden kann. Zugleich habe ich mich noch mehr über die art und weise wie die code generierung funktioniert.
+
+## 4.12.2026
+
+### 10:40 - 11:20
+Ich habe in dieser Zeit meinen code Generator ziemlich weit gebracht. das einzige was mir noch einfällt ist das ich die assignments machen muss. Ich habe aber für den Generator stark mit ki gearbeitet weil ich nicht auf einen grünen zweig kam.

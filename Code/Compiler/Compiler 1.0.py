@@ -120,3 +120,51 @@ class Parser:
             return AssignmentNode(var_name, value)
 
         return self.parse_expression()
+
+class code_Generator:
+    def __init__(self):
+        self.temp_counter = 0
+        self.declared_variables = set()
+
+    def new_temp(self):
+        name = f"__compiler_tmp_{self.temp_counter}"
+        self.temp_counter += 1
+        return name
+
+    def generate_expression(self, node):
+        
+        if isinstance(node, NumberNode):
+            return [f"A = {str(node.value)}",
+                    "A, wD, nj"
+                    ]
+
+        if isinstance(node, VariableNode):
+            return [ node.name, 
+                    "A, wD, nj"
+                    ]
+
+        if isinstance(node, BinaryOpNode):
+            lines = self.generate_expression(node.left)
+
+            temp = self.new_temp()
+            lines.extend([
+                f"{temp}=0",
+                f"{temp}=D"
+            ])
+
+            lines.extend(self.generate_expression(node.right))
+
+            lines.append(temp)
+            if node.operator == "+":
+                lines.append("D+A, wD, nj")
+            elif node.operator == "-":
+                lines.append("A-D, wD, nj")
+
+            return lines
+
+    def generate_assignment(self, node):
+        
+        
+        
+        return None
+    
