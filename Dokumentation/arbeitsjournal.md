@@ -120,3 +120,8 @@ Ich habe den Parser angepasst aus dem grund das er nicht ein wirklicher parser w
 
 ### 10:40 - 11:20
 Ich habe in dieser Zeit meinen code Generator ziemlich weit gebracht. das einzige was mir noch einfällt ist das ich die assignments machen muss. Ich habe aber für den Generator stark mit ki gearbeitet weil ich nicht auf einen grünen zweig kam.
+
+## 07.12.2026
+
+### 11:40 - 12:10
+Ich habe nun endlich den compiler fertig. leider ein tag später als vereinbart.

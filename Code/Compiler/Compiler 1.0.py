@@ -163,8 +163,22 @@ class code_Generator:
             return lines
 
     def generate_assignment(self, node):
-        
-        
-        
-        return None
-    
+        if isinstance(node, AssignmentNode):
+            lines = []
+
+            if node.name not in self.declared_variables:
+                lines.append(f"{node.name}=0")
+                self.declared_variables.add(node.name)
+
+            lines.extend(self.generate_expression(node.value))
+            lines.append(f"{node.name} = D")
+            return lines
+
+        return self.generate_expression(node)
+
+tree = Parser(lexer("x = 5 + 2")).parse_statement()
+
+generator = code_Generator()
+assembly = generator.generate_statement(tree)
+
+print("\n".join(assembly))
