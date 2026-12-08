@@ -162,7 +162,7 @@ class code_Generator:
 
             return lines
 
-    def generate_assignment(self, node):
+    def generate_statement(self, node):
         if isinstance(node, AssignmentNode):
             lines = []
 
