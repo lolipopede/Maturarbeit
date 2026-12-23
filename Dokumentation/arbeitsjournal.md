@@ -125,3 +125,8 @@ Ich habe in dieser Zeit meinen code Generator ziemlich weit gebracht. das einzig
 
 ### 11:40 - 12:10
 Ich habe nun endlich den compiler fertig. leider ein tag später als vereinbart.
+
+## 23.12.2026
+
+### 19:00 - 20:30
+Ich habe die wichtigsten sachen jetzt für das schreiben von der MA durchgeplant und habe auch schon die sachen wie mein Maturaarbeitbetreuer mir als kommentar vermerkt hatte überarbeitet.
