@@ -176,7 +176,7 @@ class code_Generator:
 
         return self.generate_expression(node)
 
-tree = Parser(lexer("x = 5 + 2")).parse_statement()
+tree = Parser(lexer("x = 5 + 3")).parse_statement()
 
 generator = code_Generator()
 assembly = generator.generate_statement(tree)
