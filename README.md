@@ -9,9 +9,6 @@ Betreut durch Michael Anderegg
 
 ## Ordnerstruktur
 
-- `Bilder/` - Abbildungen und Grafiken, die in der Arbeit verwendet werden.
-- `Code/` - Quellcode, Skripte und Notebooks.
-- `Daten/` - Rohdaten und aufbereitete Datensätze.
+- `Code/` - Quellcode, Skripte 
 - `Dokumentation/` - zusätzliche Dokumente, Analysen und Notizen zur Arbeit.
-- `Literatur/` - gesammelte Literatur, PDFs und Referenzen (z.B. BibTeX).
 - `Präsentation/` - Folien und Materialien für Vorträge und die Verteidigung.
