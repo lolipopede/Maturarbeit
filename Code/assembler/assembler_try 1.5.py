@@ -184,7 +184,7 @@ def translate_line(line):
    
 
 def main():
-    input_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("sieb_eratosthenes.asm")
+    input_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("test_for_assembler.asm")
     with input_path.open("r", encoding="utf-8") as datei:
         inhalt = datei.read()
 
