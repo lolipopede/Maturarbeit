@@ -77,14 +77,14 @@ def encode_Variable_instruction(value):
     store_m = "0b1111000111001000"
     return alpha_part + "\n" + store_d + "\n" + alpha_location + "\n" + store_m
 
-def translate_line(line):
+def get_label(line):
     global zeile
     zeile = zeile + 1
 
     line = line.strip()
     if not line or line.startswith("#"):
         zeile = zeile - 1
-        return None
+        return 
 
     if line.startswith("@") and line.split("@")[1] in lables:
         raise ValueError(f"Label '{line.split('@')[1]}' wurde bereits definiert.")
@@ -92,11 +92,45 @@ def translate_line(line):
     if line.startswith("@"):
         lables[line[1:]] = zeile - 1
         zeile = zeile - 1
+        return 
+        
+    alpha_match = re.fullmatch(r"A\s*=\s*(\d+)", line, flags=re.IGNORECASE)
+    if alpha_match:
+        return
+
+    variable_register_match = re.fullmatch(
+        r"([A-Za-z_][A-Za-z0-9_]*)\s*=\s*D", line, flags=re.IGNORECASE
+    )
+    if variable_register_match:
+        zeile = zeile + 1
+        return
+
+    Variable_match = re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*\s*=\s*(\d+)", line, flags=re.IGNORECASE)
+    if Variable_match:
+        zeile = zeile + 3
+        return
+    
+    parts = line.replace(",", " ").split()
+    if len(parts) == 1:
+        zeile = zeile + 1
+    if len(parts) == 4:
+        zeile = zeile + 1
+        return
+    return
+
+def translate_line(line):
+    global zeile
+    zeile = zeile + 1
+
+    line = line.strip()
+    if not line or line.startswith("#"):
+        return None
+
+    if line.startswith("@"):
         return None
         
 
     if line in lables:
-        zeile = zeile + 1
         alpha_location = lables[line]
         alpha_jump = "0b1111000110000111"
         return "0b" + "0" + format(alpha_location, "015b") + "\n" + alpha_jump
@@ -104,7 +138,6 @@ def translate_line(line):
     if line in variables:
         alpha_location = "0b" + "0" + format(variables[line], "015b")
         write_a = "0b1111100110100000"
-        zeile = zeile + 1
         return alpha_location + "\n" + write_a
 
     alpha_match = re.fullmatch(r"A\s*=\s*(\d+)", line, flags=re.IGNORECASE)
@@ -120,7 +153,6 @@ def translate_line(line):
         if name not in variables:
             raise ValueError(f"Variable '{name}' wurde noch nicht definiert.")
         address = variables[name]
-        zeile = zeile + 1
         return encode_alpha_instruction(address) + "\n0b1111000111001000"
 
     Variable_match = re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*\s*=\s*(\d+)", line, flags=re.IGNORECASE)
@@ -129,7 +161,6 @@ def translate_line(line):
         value = int(Variable_match.group(1))
         if value > 2 ** 15:
             raise ValueError("Variable-Befehl passt nicht in 15 Bit.")
-        zeile = zeile + 3
         return encode_Variable_instruction(value)
     
     parts = line.replace(",", " ").split()
@@ -148,16 +179,21 @@ def translate_line(line):
         label = parts[3]
         if label not in lables:
             raise ValueError(f"Unbekanntes oder noch nicht definiertes Label: {label}")
-        zeile = zeile + 1
         return encode_alpha_instruction(lables[label]) + "\n" + instruction
     return instruction
    
 
 def main():
-    input_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("test_for_assembler.asm")
+    input_path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).with_name("sieb_eratosthenes.asm")
     with input_path.open("r", encoding="utf-8") as datei:
         inhalt = datei.read()
 
+    for line in inhalt.splitlines():
+        get_label(line)
+
+    global zeile
+    zeile = 0
+    
     for line in inhalt.splitlines():
         translated = translate_line(line)
         if translated is not None:
