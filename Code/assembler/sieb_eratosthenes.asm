@@ -10,7 +10,7 @@ p=1
 m=0
 #input= irgend eine Zahl
 
-# 1 ist keine Primzahl. Die Zahlen 2 bis 100 als prima markieren.
+# 1 ist keine Primzahl. Die Zahlen 2 bis 100 als prim markieren.
 A=84
 0, wM, nj
 
